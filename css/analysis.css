@@ -1,0 +1,218 @@
+body {
+  padding-bottom: 100px
+}
+
+.tools,
+.decision {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap
+}
+
+.tools,
+.sheet,
+dialog {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid var(--border-color)
+}
+
+.tools button,
+.tools input,
+select,
+.decision input,
+.decision button,
+#brief,
+dialog button {
+  background: var(--bg-base);
+  color: inherit;
+  padding: 8px;
+  border: 1px solid var(--border-color-hover);
+  border-radius: 8px;
+  font: inherit;
+  max-width: 100%
+}
+
+button,
+summary {
+  cursor: pointer
+}
+
+.tools button:hover,
+.decision button:hover,
+#brief:hover {
+  color: var(--accent-violet)
+}
+
+#scope,
+small,
+details,
+.sheet,
+#sim,
+#waterfall-chart-container,
+#narrative-content,
+.decision {
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere
+}
+
+.sheet p,
+details p,
+#sim p,
+#waterfall-chart-container p,
+#narrative-content p {
+  margin: 10px 0
+}
+
+.sheet strong {
+  font-size: 24px;
+  display: block;
+  margin: 8px 0
+}
+
+.sheet.warn {
+  border-top: 3px solid var(--accent-rose)
+}
+
+.track {
+  height: 12px;
+  background: var(--bg-base);
+  border-radius: 5px;
+  overflow: hidden
+}
+
+.track div {
+  height: 100%
+}
+
+#sim input {
+  width: 100%;
+  accent-color: var(--accent-violet)
+}
+
+#brief {
+  margin-top: 14px
+}
+
+dialog {
+  margin: auto;
+  max-width: min(700px, 95vw);
+  max-height: 85vh
+}
+
+.upload-modal {
+  max-height: 96vh;
+  overflow: auto
+}
+
+#error {
+  color: var(--accent-rose)
+}
+
+#chatbot-messages p {
+  padding: 12px;
+  white-space: pre-line;
+  overflow-wrap: anywhere
+}
+
+#chatbot-messages p:nth-child(odd) {
+  background: var(--bg-base)
+}
+
+.workspace-grid>* {
+  min-width: 0
+}
+
+@media(max-width:900px) {
+
+  .workspace-grid,
+  .kpi-grid {
+    grid-template-columns: 1fr
+  }
+
+  .header-nav,
+  .scenario-ribbon,
+  .header-controls,
+  .file-row,
+  .persona-switcher,
+  .scenario-chips,
+  .card-title-bar {
+    flex-wrap: wrap;
+    height: auto
+  }
+
+  .telemetry-dock {
+    position: static;
+    flex-wrap: wrap
+  }
+
+  .upload-modal {
+    padding: 16px
+  }
+
+  .chatbot-panel {
+    max-width: 94vw;
+    right: 3vw
+  }
+
+  .app-layout {
+    padding: 12px
+  }
+
+  .file-row input {
+    max-width: 100%
+  }
+}
+
+.telemetry-left {
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  min-width: 0
+}
+
+.telemetry-dock {
+  gap: 10px
+}
+
+@media(max-width:1100px) {
+  .telemetry-dock {
+    position: static;
+    flex-wrap: wrap
+  }
+
+  .header-nav>div {
+    max-width: 100%;
+    flex-wrap: wrap
+  }
+
+  .telemetry-left {
+    display: grid;
+    grid-template-columns: 1fr
+  }
+}
+
+@media(max-width:650px) {
+
+  .header-nav,
+  .scenario-ribbon,
+  .card-title-bar,
+  .persona-switcher,
+  .upload-actions {
+    flex-direction: column;
+    align-items: stretch
+  }
+
+  .scenario-chip,
+  .persona-btn {
+    white-space: normal
+  }
+
+  .workspace-grid,
+  .kpi-grid {
+    grid-template-columns: minmax(0, 1fr)
+  }
+}

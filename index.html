@@ -14,7 +14,7 @@
   <!-- Modern Stylesheets -->
   <link rel="stylesheet" href="css/theme.css?v=20">
   <link rel="stylesheet" href="css/components.css?v=20">
-</head>
+<link rel="stylesheet" href="css/analysis.css"></head>
 <body>
   
   <!-- Ambient Background Mesh -->
@@ -25,7 +25,7 @@
     <div class="upload-modal">
       <div class="upload-header">
         <h2>Ingest Enterprise Data</h2>
-        <p>Please upload the required semantic contract and mock datasets to initialize the intelligence engine.</p>
+        <p>Load the sample or choose four v3 files. POS also accepts CSV or XLSX with the local server.</p>
       </div>
       
       <div class="file-input-group">
@@ -34,8 +34,8 @@
           <input type="file" id="upload-contract" accept=".json">
         </div>
         <div class="file-row">
-          <span>POS Daily Sales (JSON)</span>
-          <input type="file" id="upload-pos" accept=".json">
+          <span>POS (JSON, CSV, XLSX)</span>
+          <input type="file" id="upload-pos" accept=".json,.csv,.xlsx">
         </div>
         <div class="file-row">
           <span>ERP Inventory Weekly (JSON)</span>
@@ -45,15 +45,11 @@
           <span>CRM Marketing Monthly (JSON)</span>
           <input type="file" id="upload-crm" accept=".json">
         </div>
-        <div class="file-row" style="margin-top: 10px; border-color: var(--accent-cyan);">
-          <span>Gemini API Key (Optional for Live LLM)</span>
-          <input type="password" id="api-key-input" placeholder="AIzaSy..." style="width: 200px; padding: 4px 8px; border-radius: 4px; border: 1px solid var(--border-medium);">
-        </div>
-      </div>
+<p id="error" role="alert"></p>      </div>
       
-      <div class="upload-actions">
-        <button class="btn-secondary" id="btn-use-sample">Use Sample Data</button>
-        <button class="btn-primary" id="btn-ingest-data">Ingest & Initialize</button>
+      <label><input id="alternative" type="checkbox"> Sample variant with resolved counts and lower costs</label><div class="upload-actions">
+        <button class="btn-secondary" id="btn-use-sample">Sample data</button>
+        <button class="btn-primary" id="btn-ingest-data">Load files</button>
       </div>
     </div>
   </div>
@@ -101,11 +97,11 @@
     <section class="scenario-ribbon" id="scenario-ribbon">
       <div class="scenario-label">
         <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
-        Demo Scenarios:
+        Analysis:
       </div>
       <div class="scenario-chips" id="scenario-chips">
         <button class="scenario-chip active" id="chip-scenario-1" data-scenario="SCENARIO_1">
-          <span>1. Multi-Factor Margin Squeeze</span>
+          <span>1. Multi-Factor Performance</span>
           <span class="scenario-badge badge-multi">Multi-Driver</span>
         </button>
         <button class="scenario-chip" id="chip-scenario-2" data-scenario="SCENARIO_2">
@@ -117,8 +113,8 @@
           <span class="scenario-badge badge-sparse">Bayesian Prior</span>
         </button>
         <button class="scenario-chip" id="chip-scenario-4" data-scenario="SCENARIO_4">
-          <span>4. RBAC & Data Masking</span>
-          <span class="scenario-badge badge-rbac">Security</span>
+          <span>4. Manager view</span>
+          <span class="scenario-badge badge-rbac">Preview</span>
         </button>
       </div>
     </section>
@@ -126,7 +122,12 @@
     <!-- Main Content Container -->
     <main id="app-main" style="display: flex; flex-direction: column; gap: 24px;">
 
-      <!-- Connected KPIs Grid -->
+      <section class="tools">
+<label>Region <select id="region"></select></label>
+<label>Sales from <input type="date" id="start"></label>
+<label>To <input type="date" id="end"></label>
+<label id="category-label" hidden>Launch category <select id="category"></select></label><button id="export">Export report</button><button id="reset">Change data</button>
+</section><div id="scope"></div>
       <section class="kpi-grid" id="kpi-grid" aria-label="Governed Connected KPIs">
         <!-- Rendered dynamically by app.js -->
       </section>
@@ -144,12 +145,11 @@
                 <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                 Persona Intelligence Narrative
               </h2>
-              <span class="ai-engine-badge">Grounded LLM Synthesizer</span>
+              <span class="ai-engine-badge">Local briefing</span>
             </div>
             
             <div id="narrative-content">
-              <!-- Rendered dynamically by app.js -->
-            </div>
+              </div><button id="brief">Prioritize briefing with Gemini</button><small> Optional · sends displayed facts via local server</small>
           </section>
 
           <!-- Action Plan Matrix Card -->
@@ -159,7 +159,7 @@
                 <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
                 Governed Action Recommendations
               </h2>
-              <span style="font-size: 12px; color: var(--text-muted);">Schema: Driver → Lever → Action → Impact</span>
+              <span style="font-size: 12px; color: var(--text-muted);">Human review</span>
             </div>
 
             <div class="actions-container" id="actions-container">
@@ -177,9 +177,9 @@
             <div class="card-title-bar">
               <h2>
                 <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
-                Deterministic Waterfall Math
+                Scenario evidence
               </h2>
-              <span style="font-size: 11px; font-weight: 700; color: var(--accent-emerald); font-family: var(--font-mono);">100% Non-LLM Calculation</span>
+              <span style="font-size: 11px; font-weight: 700; color: var(--accent-emerald); font-family: var(--font-mono);">Calculated locally</span>
             </div>
 
             <div id="waterfall-chart-container">
@@ -187,7 +187,7 @@
             </div>
           </section>
 
-          <!-- Evidence & Lineage Card -->
+          <section class="intelligence-card" id="sim"></section>
           <section id="evidence-container">
             <!-- Rendered dynamically by app.js -->
           </section>
@@ -221,7 +221,7 @@
     </div>
     <div class="chatbot-messages" id="chatbot-messages">
       <div class="chat-message ai-message">
-        Hello! I am your Autonomous Enterprise Agent. Ask me about the data, our deterministic math, or the semantic contract.
+        Ask about the current view.
       </div>
     </div>
     <div class="chatbot-input-area">
@@ -240,37 +240,37 @@
     <div class="telemetry-left">
       <div class="telemetry-stat">
         <span class="stat-label">Architecture:</span>
-        <span class="stat-value">Hybrid (Tableau Embedded)</span>
+        <span class="stat-value">Local</span>
       </div>
       <div class="telemetry-stat">
-        <span class="stat-label">Data Cloud:</span>
-        <span class="stat-value stat-val-highlight">Snowflake</span>
+        <span class="stat-label">Source:</span>
+        <span class="stat-value stat-val-highlight">Files</span>
       </div>
       <div class="telemetry-stat">
         <span class="stat-label">Compute:</span>
-        <span class="stat-value stat-val-highlight">Databricks</span>
+        <span class="stat-value stat-val-highlight">JavaScript</span>
       </div>
       <div class="telemetry-stat">
-        <span class="stat-label">Total Latency:</span>
-        <span class="stat-value" id="stat-tot-lat">332.4 ms</span>
+        <span class="stat-label">Analysis time:</span>
+        <span class="stat-value" id="stat-tot-lat">—</span>
       </div>
       <div class="telemetry-stat">
         <span class="stat-label">Tokens:</span>
-        <span class="stat-value" id="stat-tokens">990</span>
+        <span class="stat-value" id="stat-tokens">—</span>
       </div>
       <div class="telemetry-stat">
         <span class="stat-label">Est. Cost / Insight:</span>
-        <span class="stat-value stat-val-green" id="stat-cost">$0.00120</span>
+        <span class="stat-value stat-val-green" id="stat-cost">—</span>
       </div>
     </div>
     
     <button class="feedback-trigger" id="btn-open-feedback">
-      ⚙️ Governance & Audit Logs
+      ⚙️ Decision history
     </button>
   </footer>
 
-  <!-- App Script Entrypoint -->
-  <script type="module" src="js/app.js?v=11"></script>
+  <dialog id="history"><form method="dialog"><button>Close</button></form><h2>Local decision history</h2><div id="records"></div></dialog>
+  <script type="module" src="js/app.js?v=30"></script>
 
 </body>
 </html>

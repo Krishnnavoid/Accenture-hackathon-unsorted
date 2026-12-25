@@ -3,40 +3,312 @@
     "source_id": "POS_DAILY",
     "last_sync": "2026-08-21T23:59:59Z",
     "freshness_status": "FRESH",
-    "record_count": 14200
+    "record_count": 21
   },
   "regions": {
     "WEST": {
       "region_name": "West Region (Pacific)",
       "stores_count": 42,
       "daily_aggregates": [
-        { "date": "2026-08-15", "gross_sales": 182000, "returns": 4200, "discounts": 12000, "net_sales": 165800, "units_sold": 4150, "footfall": 12400 },
-        { "date": "2026-08-16", "gross_sales": 178000, "returns": 3900, "discounts": 11500, "net_sales": 162600, "units_sold": 4020, "footfall": 11900 },
-        { "date": "2026-08-17", "gross_sales": 195000, "returns": 4600, "discounts": 24800, "net_sales": 165600, "units_sold": 5100, "footfall": 14200, "note": "Summer Flash Promo Launched (-25% discount)" },
-        { "date": "2026-08-18", "gross_sales": 204000, "returns": 5100, "discounts": 31200, "net_sales": 167700, "units_sold": 5450, "footfall": 15100 },
-        { "date": "2026-08-19", "gross_sales": 210000, "returns": 5300, "discounts": 33900, "net_sales": 170800, "units_sold": 5600, "footfall": 15600 },
-        { "date": "2026-08-20", "gross_sales": 208000, "returns": 4900, "discounts": 34100, "net_sales": 169000, "units_sold": 5580, "footfall": 15400 },
-        { "date": "2026-08-21", "gross_sales": 205000, "returns": 5200, "discounts": 33800, "net_sales": 166000, "units_sold": 5520, "footfall": 15200 }
+        {
+          "date": "2026-08-15",
+          "gross_sales": 182000,
+          "returns": 4200,
+          "discounts": 12000,
+          "net_sales": 165800,
+          "units_sold": 4150,
+          "footfall": 12400,
+          "cogs": 92848.0,
+          "freight": 2155.4,
+          "budget_weight": 0.0642857142857143
+        },
+        {
+          "date": "2026-08-16",
+          "gross_sales": 178000,
+          "returns": 3900,
+          "discounts": 11500,
+          "net_sales": 162600,
+          "units_sold": 4020,
+          "footfall": 11900,
+          "cogs": 92519.4,
+          "freight": 2439.0,
+          "budget_weight": 0.0642857142857143
+        },
+        {
+          "date": "2026-08-17",
+          "gross_sales": 195000,
+          "returns": 4600,
+          "discounts": 24800,
+          "net_sales": 165600,
+          "units_sold": 5100,
+          "footfall": 14200,
+          "note": "Summer Flash Promo Launched (-25% discount)",
+          "cogs": 95716.8,
+          "freight": 2815.2,
+          "budget_weight": 0.0642857142857143
+        },
+        {
+          "date": "2026-08-18",
+          "gross_sales": 204000,
+          "returns": 5100,
+          "discounts": 31200,
+          "net_sales": 167700,
+          "units_sold": 5450,
+          "footfall": 15100,
+          "cogs": 98439.9,
+          "freight": 3186.3,
+          "budget_weight": 0.0642857142857143
+        },
+        {
+          "date": "2026-08-19",
+          "gross_sales": 210000,
+          "returns": 5300,
+          "discounts": 33900,
+          "net_sales": 170800,
+          "units_sold": 5600,
+          "footfall": 15600,
+          "cogs": 101796.8,
+          "freight": 3586.8,
+          "budget_weight": 0.0642857142857143
+        },
+        {
+          "date": "2026-08-20",
+          "gross_sales": 208000,
+          "returns": 4900,
+          "discounts": 34100,
+          "net_sales": 169000,
+          "units_sold": 5580,
+          "footfall": 15400,
+          "cogs": 102245.0,
+          "freight": 3887.0,
+          "budget_weight": 0.0642857142857143
+        },
+        {
+          "date": "2026-08-21",
+          "gross_sales": 205000,
+          "returns": 5200,
+          "discounts": 33800,
+          "net_sales": 166000,
+          "units_sold": 5520,
+          "footfall": 15200,
+          "cogs": 101924.0,
+          "freight": 4150.0,
+          "budget_weight": 0.0642857142857143
+        }
       ],
       "sku_movements": [
-        { "sku": "SKU-PROMO-101", "name": "Smart Hydration Tumbler", "discount_pct": 28.5, "units": 1820, "margin_impact_bps": -140 },
-        { "sku": "SKU-AUDIO-204", "name": "Wireless Noise-Cancelling Buds", "discount_pct": 22.0, "units": 940, "margin_impact_bps": -70 },
-        { "sku": "SKU-ECO-901", "name": "Eco-Tech Smart Bottle (NEW LAUNCH)", "discount_pct": 0.0, "units": 240, "margin_impact_bps": 12, "sparse_history": true, "days_active": 8 }
+        {
+          "sku": "SKU-PROMO-101",
+          "name": "Smart Hydration Tumbler",
+          "discount_pct": 28.5,
+          "units": 1820
+        },
+        {
+          "sku": "SKU-AUDIO-204",
+          "name": "Wireless Noise-Cancelling Buds",
+          "discount_pct": 22.0,
+          "units": 940
+        },
+        {
+          "sku": "SKU-ECO-901",
+          "name": "Eco-Tech Smart Bottle (NEW LAUNCH)",
+          "discount_pct": 0.0,
+          "units": 240,
+          "sparse_history": true,
+          "days_active": 8,
+          "category": "hydration"
+        }
       ]
     },
     "EAST": {
       "region_name": "East Region (Atlantic)",
       "stores_count": 38,
       "daily_aggregates": [
-        { "date": "2026-08-21", "gross_sales": 152000, "returns": 3100, "discounts": 14200, "net_sales": 134700, "units_sold": 3800, "footfall": 9800 }
+        {
+          "date": "2026-08-15",
+          "gross_sales": 150000,
+          "returns": 3100,
+          "discounts": 11700,
+          "net_sales": 135200,
+          "units_sold": 3800,
+          "footfall": 9800,
+          "cogs": 77064.0,
+          "freight": 1757.6,
+          "budget_weight": 0.049999999999999996
+        },
+        {
+          "date": "2026-08-16",
+          "gross_sales": 151000,
+          "returns": 3100,
+          "discounts": 12200,
+          "net_sales": 135700,
+          "units_sold": 3800,
+          "footfall": 9800,
+          "cogs": 78570.3,
+          "freight": 2035.5,
+          "budget_weight": 0.049999999999999996
+        },
+        {
+          "date": "2026-08-17",
+          "gross_sales": 152000,
+          "returns": 3100,
+          "discounts": 12700,
+          "net_sales": 136200,
+          "units_sold": 3800,
+          "footfall": 9800,
+          "cogs": 80085.6,
+          "freight": 2315.4,
+          "budget_weight": 0.049999999999999996
+        },
+        {
+          "date": "2026-08-18",
+          "gross_sales": 153000,
+          "returns": 3100,
+          "discounts": 13200,
+          "net_sales": 136700,
+          "units_sold": 3800,
+          "footfall": 9800,
+          "cogs": 81609.9,
+          "freight": 2597.3,
+          "budget_weight": 0.049999999999999996
+        },
+        {
+          "date": "2026-08-19",
+          "gross_sales": 154000,
+          "returns": 3100,
+          "discounts": 13700,
+          "net_sales": 137200,
+          "units_sold": 3800,
+          "footfall": 9800,
+          "cogs": 83143.2,
+          "freight": 2881.2,
+          "budget_weight": 0.049999999999999996
+        },
+        {
+          "date": "2026-08-20",
+          "gross_sales": 155000,
+          "returns": 3100,
+          "discounts": 14200,
+          "net_sales": 137700,
+          "units_sold": 3800,
+          "footfall": 9800,
+          "cogs": 84685.5,
+          "freight": 3167.1,
+          "budget_weight": 0.049999999999999996
+        },
+        {
+          "date": "2026-08-21",
+          "gross_sales": 152000,
+          "returns": 3100,
+          "discounts": 14200,
+          "net_sales": 134700,
+          "units_sold": 3800,
+          "footfall": 9800,
+          "cogs": 80820.0,
+          "freight": 1751.1,
+          "budget_weight": 0.049999999999999996
+        }
       ]
     },
     "MIDWEST": {
       "region_name": "Midwest Region",
       "stores_count": 29,
       "daily_aggregates": [
-        { "date": "2026-08-21", "gross_sales": 92000, "returns": 1800, "discounts": 8200, "net_sales": 82000, "units_sold": 2100, "footfall": 9200, "anomaly_flag": "High footfall (9200) but low units (2100), conversion rate crashed to 22%" }
+        {
+          "date": "2026-08-15",
+          "gross_sales": 90000,
+          "returns": 1800,
+          "discounts": 5700,
+          "net_sales": 82500,
+          "units_sold": 2100,
+          "footfall": 9200,
+          "cogs": 47025.0,
+          "freight": 1072.5,
+          "budget_weight": 0.028571428571428574
+        },
+        {
+          "date": "2026-08-16",
+          "gross_sales": 91000,
+          "returns": 1800,
+          "discounts": 6200,
+          "net_sales": 83000,
+          "units_sold": 2100,
+          "footfall": 9200,
+          "cogs": 48057.0,
+          "freight": 1245.0,
+          "budget_weight": 0.028571428571428574
+        },
+        {
+          "date": "2026-08-17",
+          "gross_sales": 92000,
+          "returns": 1800,
+          "discounts": 6700,
+          "net_sales": 83500,
+          "units_sold": 2100,
+          "footfall": 9200,
+          "cogs": 49098.0,
+          "freight": 1419.5,
+          "budget_weight": 0.028571428571428574
+        },
+        {
+          "date": "2026-08-18",
+          "gross_sales": 93000,
+          "returns": 1800,
+          "discounts": 7200,
+          "net_sales": 84000,
+          "units_sold": 2100,
+          "footfall": 9200,
+          "cogs": 50148.0,
+          "freight": 1596.0,
+          "budget_weight": 0.028571428571428574
+        },
+        {
+          "date": "2026-08-19",
+          "gross_sales": 94000,
+          "returns": 1800,
+          "discounts": 7700,
+          "net_sales": 84500,
+          "units_sold": 2100,
+          "footfall": 9200,
+          "cogs": 51207.0,
+          "freight": 1774.5,
+          "budget_weight": 0.028571428571428574
+        },
+        {
+          "date": "2026-08-20",
+          "gross_sales": 95000,
+          "returns": 1800,
+          "discounts": 8200,
+          "net_sales": 85000,
+          "units_sold": 2100,
+          "footfall": 9200,
+          "cogs": 52275.0,
+          "freight": 1955.0,
+          "budget_weight": 0.028571428571428574
+        },
+        {
+          "date": "2026-08-21",
+          "gross_sales": 92000,
+          "returns": 1800,
+          "discounts": 8200,
+          "net_sales": 82000,
+          "units_sold": 2100,
+          "footfall": 9200,
+          "cogs": 52480.0,
+          "freight": 1066.0,
+          "budget_weight": 0.028571428571428574
+        }
       ]
     }
-  }
+  },
+  "counts": [
+    {
+      "region": "MIDWEST",
+      "location": "Store 104",
+      "sku": "SKU-PROMO-101",
+      "state": "sellable shelf",
+      "at": "2026-08-19T05:00:00Z",
+      "units": 0
+    }
+  ]
 }

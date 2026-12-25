@@ -1,3 +1,5 @@
+> **Implementation note** — This is the original proposed architecture and illustrative business case. See [the current prototype guide](README.md) for implemented features, revised sample metrics and limitations. Cloud services and example financial outcomes below are proposals and assumptions.
+
 # BUSINESS PROPOSAL & TECHNICAL ARCHITECTURE SPECIFICATION
 ## Track: BusinessIntelligence.ai (Accenture Innovation Challenge 2026 - Round 2)
 ### Product Name: **BusinessIntelligence.ai** — The Autonomous KPI Intelligence-to-Action Engine
